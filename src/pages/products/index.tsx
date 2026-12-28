@@ -67,6 +67,7 @@ const ProductsPage = () => {
     {
       type: 'select' as const,
       key: 'supplier',
+      minWidth: 140,
       label: 'Supplier',
       placeholder: 'All suppliers',
       options: suppliers.map((s) => ({ value: s._id, label: s.name })),
@@ -123,6 +124,7 @@ const ProductsPage = () => {
       columns={[
         {
           key: 'name',
+          minWidth: 140,
           header: 'Name',
           sortable: true,
           primary: true,

@@ -11,6 +11,8 @@ import { type Cheque, setChequeStatus } from '@/store/chequeSlice/chequeSlice';
 import { bankDisplay, branchDisplay } from '@/utils/bankData';
 import { formatDate, formatLkr } from '@/utils/format';
 import { useCan } from '@/utils/permissions';
+import { ReturnDetailsModal } from './ReturnDetailsModal';
+import { RETURN_REASONS } from './returnReasons';
 
 // The moves the backend allows from each status. TRANSFERRED is handled from the supplier payment.
 const ACTIONS: Record<string, { status: string; label: string; destructive?: boolean }[]> = {
@@ -41,9 +43,12 @@ export const ChequeDetailDialog = ({ cheque, customerName, saleNo, onClose, onCh
   const rules = useBusinessRules();
   const [action, setAction] = useState<{ status: string; label: string } | null>(null);
   const [loading, setLoading] = useState(false);
+  const [returnForm, setReturnForm] = useState(false);
 
   const status = cheque?.status ?? 'RECEIVED';
-  const moves = can('received-cheque:update') ? (ACTIONS[status] ?? []) : [];
+  // A returned cheque already paid another way can't go to the bank again.
+  const moves =
+    can('received-cheque:update') && !cheque?.settledAmount ? (ACTIONS[status] ?? []) : [];
 
   const run = async () => {
     if (!cheque || !action) return;
@@ -61,6 +66,8 @@ export const ChequeDetailDialog = ({ cheque, customerName, saleNo, onClose, onCh
         'SUCCESS',
       );
       setAction(null);
+      // A return goes straight on to its reason and date; the dialog closes after that.
+      if (action.status === 'RETURNED') return setReturnForm(true);
       onClose();
       onChanged();
     } catch (e) {
@@ -70,10 +77,20 @@ export const ChequeDetailDialog = ({ cheque, customerName, saleNo, onClose, onCh
     }
   };
 
+  const closeReturnForm = () => {
+    setReturnForm(false);
+    onClose();
+    onChanged();
+  };
+  const canUpdate = can('received-cheque:update');
+
   return (
     <>
+      {cheque && returnForm && (
+        <ReturnDetailsModal cheque={cheque} onClose={closeReturnForm} onSaved={closeReturnForm} />
+      )}
       <DetailDialog
-        opened={!!cheque && !action}
+        opened={!!cheque && !action && !returnForm}
         onClose={onClose}
         title="Cheque details"
         subtitle={cheque ? `${cheque.chequeNumber} · ${formatLkr(cheque.amount)}` : undefined}
@@ -133,6 +150,35 @@ export const ChequeDetailDialog = ({ cheque, customerName, saleNo, onClose, onCh
                 ],
               ]}
             />
+            {status === 'RETURNED' && (
+              <Box>
+                <Text className="eyebrow" mb="xs">
+                  Return
+                </Text>
+                <Stack gap={2} align="flex-start">
+                  <Text size="sm">
+                    Reason:{' '}
+                    {RETURN_REASONS.find((r) => r.value === cheque.returnReason)?.label ??
+                      'not recorded'}
+                  </Text>
+                  <Text size="sm">
+                    Bank&apos;s notice:{' '}
+                    <span className="num">{formatDate(cheque.returnNoticeDate)}</span>
+                  </Text>
+                  <Text size="sm">
+                    Written demand:{' '}
+                    <span className="num">
+                      {cheque.demandDate ? formatDate(cheque.demandDate) : 'not sent'}
+                    </span>
+                  </Text>
+                  {canUpdate && (
+                    <Button size="xs" variant="default" mt={4} onClick={() => setReturnForm(true)}>
+                      Edit return details
+                    </Button>
+                  )}
+                </Stack>
+              </Box>
+            )}
             {!!cheque.statusHistory?.length && (
               <Box>
                 <Text className="eyebrow" mb="xs">

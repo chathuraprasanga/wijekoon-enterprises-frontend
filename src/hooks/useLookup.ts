@@ -11,6 +11,7 @@ export const useLookup = <T extends { _id: string }>(
   const [items, setItems] = useState<T[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [nonce, setNonce] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -22,7 +23,13 @@ export const useLookup = <T extends { _id: string }>(
     return () => {
       cancelled = true;
     };
-  }, [path]);
+  }, [path, nonce]);
 
-  return { items, loading, error, byId: new Map(items.map((i) => [i._id, i])) };
+  const reload = () => {
+    setError(null);
+    setLoading(true);
+    setNonce((n) => n + 1);
+  };
+
+  return { items, loading, error, reload, byId: new Map(items.map((i) => [i._id, i])) };
 };

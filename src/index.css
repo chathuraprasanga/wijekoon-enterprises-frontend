@@ -132,7 +132,8 @@ body {
     border-top: 1px solid var(--ldg-border);
   }
   /* two or three buttons share the bar: tighter padding so labels aren't cut off */
-  .page-action .mantine-Button-root {
+  .page-action .mantine-Button-root,
+  .page-action-inline .mantine-Button-root {
     padding-inline: 8px;
     font-size: 13px;
   }
@@ -147,8 +148,11 @@ body {
   .page-action-inline .mantine-Group-root {
     width: 100%;
   }
+  .page-action-inline .mantine-Group-root {
+    flex-wrap: wrap;
+  }
   .page-action-inline .mantine-Group-root > * {
-    flex: 1;
+    flex: 1 1 auto;
   }
   .mantine-AppShell-main {
     padding-bottom: 88px;
@@ -161,7 +165,7 @@ body {
 }
 @media (max-width: 47.99em) {
   .sheet-footer {
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     /* long forms scroll under it, so the primary action is always reachable */
     position: sticky;
     bottom: 0;
@@ -169,7 +173,7 @@ body {
     z-index: 1;
   }
   .sheet-footer > * {
-    flex: 1;
+    flex: 1 1 auto;
   }
 }
 

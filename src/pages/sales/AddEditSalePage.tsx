@@ -67,9 +67,12 @@ type ChequeRow = {
   override?: boolean;
   saved?: boolean;
   status?: string; // lifecycle of an existing cheque
+  settled?: number; // of a returned cheque: paid another way since
 };
 
 const n = (v: Num) => (v === '' ? 0 : v);
+/** What a cheque row still counts towards the sale. */
+const counted = (c: ChequeRow) => n(c.amount) - (c.settled ?? 0);
 const round2 = (v: number) => Math.round(v * 100) / 100;
 let nextKey = 1;
 const newLine = (): Line => ({
@@ -146,6 +149,7 @@ const AddEditSalePage = () => {
   // Survive a retry after a half-finished save: never create the sale twice, never redo a done cheque.
   const created = useRef<Sale | null>(null);
   const removed = useRef<string[]>([]);
+  const saveRef = useRef<HTMLButtonElement>(null);
 
   const touch = () => setDirty(true);
 
@@ -200,7 +204,10 @@ const AddEditSalePage = () => {
             number: c.chequeNumber,
             deposit: new Date(c.depositDate),
             status: c.status,
-            saved: !canEditCheque || !canViewCheque, // read-only: never sent back on save
+            settled: c.settledAmount,
+            // read-only: never sent back
+            saved:
+              !canEditCheque || !canViewCheque || !!c.settledAmount || c.status === 'TRANSFERRED',
           })),
         );
       } catch (e) {
@@ -217,7 +224,7 @@ const AddEditSalePage = () => {
   // --- the math (same rules as the server and the tablet app) ---
   const subtotal = lines.reduce((s, l) => s + lineTotal(l), 0);
   const net = round2(subtotal + n(shipping) + n(other) + n(tax) - n(discount));
-  const chequeValue = round2(cheques.reduce((s, c) => s + n(c.amount), 0));
+  const chequeValue = round2(cheques.reduce((s, c) => s + counted(c), 0));
   // Until cash is typed the whole total is credit (cash 0).
   const cashValue = cashEdited ? n(cash) : 0;
   // Credit is whatever cash and cheques do not cover: never typed.
@@ -225,7 +232,7 @@ const AddEditSalePage = () => {
   const remaining = round2(net - (cashValue + chequeValue));
   // A returned cheque is still on the sale but is unpaid again (the summary shows it that way).
   const returnedTotal = round2(
-    cheques.filter((c) => c.id && c.status === 'RETURNED').reduce((s, c) => s + n(c.amount), 0),
+    cheques.filter((c) => c.id && c.status === 'RETURNED').reduce((s, c) => s + counted(c), 0),
   );
   const shownUnpaid = Math.min(net, round2(credit + returnedTotal));
   const shownStatus =
@@ -389,10 +396,12 @@ const AddEditSalePage = () => {
       const left = cheques.filter((c) => !c.saved).length;
       setError(
         created.current
-          ? `Sale ${created.current.salesId} was saved, but ${left === 1 ? 'a cheque' : 'some cheques'} could not be saved: ${msg}. Save again to retry only what is left.`
+          ? `Sale ${created.current.salesId} was saved, but ${left === 1 ? 'a cheque' : 'some cheques'} could not be saved: ${msg.replace(/\.$/, '')}. Save again to retry only what is left.`
           : msg,
       );
       toNotify(created.current ? "Couldn't save the cheques" : "Couldn't save sale", msg, 'ERROR');
+      // the button was disabled while saving: give keyboard users their place back
+      setTimeout(() => saveRef.current?.focus());
     } finally {
       setSaving(false);
     }
@@ -481,6 +490,24 @@ const AddEditSalePage = () => {
       >
         <SimpleGrid cols={{ base: 1, lg: 3 }} spacing="md" style={{ alignItems: 'start' }}>
           <Stack gap="md" style={{ gridColumn: wide ? 'span 2' : undefined, minWidth: 0 }}>
+            {(customers.error || products.error) && (
+              <InlineAlert
+                tone="danger"
+                title="Some choices couldn't be loaded"
+                action={
+                  <Button
+                    mt="xs"
+                    size="xs"
+                    variant="default"
+                    onClick={() => [customers, products].forEach((l) => l.error && l.reload())}
+                  >
+                    Try again
+                  </Button>
+                }
+              >
+                {customers.error || products.error}
+              </InlineAlert>
+            )}
             {errors.length > 0 && (
               <InlineAlert
                 tone="danger"
@@ -806,7 +833,9 @@ const AddEditSalePage = () => {
                           </Text>
                           {c.id && <ChequeLifecycleBadge status={c.status} />}
                         </Group>
-                        {(!c.id || canDeleteCheque) && (
+                        {(!c.id ||
+                          (canDeleteCheque &&
+                            !['DEPOSITED', 'CLEARED', 'TRANSFERRED'].includes(c.status ?? ''))) && (
                           <ActionIcon
                             variant="subtle"
                             c="var(--ldg-accent-text)"
@@ -823,8 +852,9 @@ const AddEditSalePage = () => {
                       </Group>
                       {c.id && c.status === 'RETURNED' && (
                         <Text size="sm" c="red" mb={6}>
-                          This cheque was returned, so its amount is unpaid again. Deposit it again
-                          from the Cheques page to restore the payment.
+                          {c.settled
+                            ? `This cheque was returned. ${formatLkr(c.settled)} of it has since been paid another way.`
+                            : 'This cheque was returned, so its amount is unpaid again. Deposit it again from the Cheques page, or record a payment on the sale.'}
                         </Text>
                       )}
                       {c.id && !canViewCheque ? (
@@ -837,7 +867,7 @@ const AddEditSalePage = () => {
                             <span className="mono">{c.number}</span>
                           </Field>
                         </SimpleGrid>
-                      ) : c.id && !canEditCheque ? (
+                      ) : c.id && (!canEditCheque || c.settled || c.status === 'TRANSFERRED') ? (
                         <SimpleGrid cols={{ base: 1, sm: 2 }}>
                           <Field label="Amount">{formatLkr(n(c.amount))}</Field>
                           <Field label="Deposit date">
@@ -963,18 +993,25 @@ const AddEditSalePage = () => {
           style={{ borderTop: '1px solid var(--ldg-border)' }}
         >
           {step === 0 ? (
-            <Button variant="default" onClick={() => navigate('/app/sales')} disabled={saving}>
+            <Button
+              key="cancel"
+              variant="default"
+              onClick={() => navigate('/app/sales')}
+              disabled={saving}
+            >
               Cancel
             </Button>
           ) : (
-            <Button variant="default" onClick={() => setStep(0)} disabled={saving}>
+            <Button key="back" variant="default" onClick={() => setStep(0)} disabled={saving}>
               Back
             </Button>
           )}
           {step === 0 ? (
-            <Button type="submit">Next</Button>
+            <Button key="next" type="submit">
+              Next
+            </Button>
           ) : (
-            <Button type="submit" loading={saving}>
+            <Button key="save" ref={saveRef} type="submit" loading={saving}>
               {id ? 'Save changes' : 'Create sale'}
             </Button>
           )}

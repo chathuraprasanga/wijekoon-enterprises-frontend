@@ -221,15 +221,23 @@ const SaleDetailPage = () => {
           </SimpleGrid>
 
           <SectionCard title="Items" flush>
-            <Table.ScrollContainer minWidth={640} type="native">
-              <Table withRowBorders verticalSpacing="xs" horizontalSpacing="md">
+            <Table.ScrollContainer minWidth="calc(min(640px, 100%))" type="native">
+              <Table withRowBorders verticalSpacing="xs" horizontalSpacing="xs">
                 <Table.Thead>
                   <Table.Tr>
                     <Table.Th>Item</Table.Th>
-                    <Table.Th ta="right">Qty</Table.Th>
-                    <Table.Th ta="right">Unit price</Table.Th>
-                    <Table.Th ta="right">Discount</Table.Th>
-                    <Table.Th ta="right">Tax</Table.Th>
+                    <Table.Th ta="right" visibleFrom="sm">
+                      Qty
+                    </Table.Th>
+                    <Table.Th ta="right" visibleFrom="sm">
+                      Unit price
+                    </Table.Th>
+                    <Table.Th ta="right" visibleFrom="sm">
+                      Discount
+                    </Table.Th>
+                    <Table.Th ta="right" visibleFrom="sm">
+                      Tax
+                    </Table.Th>
                     <Table.Th ta="right">Total</Table.Th>
                   </Table.Tr>
                 </Table.Thead>
@@ -241,17 +249,22 @@ const SaleDetailPage = () => {
                         <Text size="xs" c="dimmed">
                           <span className="mono">{li.productSku}</span> · {li.size}
                         </Text>
+                        <Text size="xs" c="dimmed" hiddenFrom="sm" className="num">
+                          {li.quantity} × {formatLkr(li.productPrice)}
+                          {li.discount > 0 && ` · discount ${formatLkr(li.discount)}`}
+                          {li.tax > 0 && ` · tax ${formatLkr(li.tax)}`}
+                        </Text>
                       </Table.Td>
-                      <Table.Td ta="right" className="num">
+                      <Table.Td ta="right" className="num" visibleFrom="sm">
                         {li.quantity}
                       </Table.Td>
-                      <Table.Td ta="right" className="num">
+                      <Table.Td ta="right" className="num" visibleFrom="sm">
                         {formatLkr(li.productPrice)}
                       </Table.Td>
-                      <Table.Td ta="right" className="num">
+                      <Table.Td ta="right" className="num" visibleFrom="sm">
                         {formatLkr(li.discount)}
                       </Table.Td>
-                      <Table.Td ta="right" className="num">
+                      <Table.Td ta="right" className="num" visibleFrom="sm">
                         {formatLkr(li.tax)}
                       </Table.Td>
                       <Table.Td ta="right" className="num">

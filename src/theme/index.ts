@@ -144,7 +144,14 @@ export const theme = createTheme({
     DateInput: DateInput.extend({ defaultProps: { ...control, valueFormat: 'DD MMM YYYY' } }),
     Checkbox: Checkbox.extend({ styles: { input: { borderColor: 'var(--ldg-border-input)' } } }),
     Switch: Switch.extend({ styles: { track: { borderColor: 'var(--ldg-border-input)' } } }),
-    Pagination: Pagination.extend({ defaultProps: { size: 'sm', radius: 'sm', withEdges: false } }),
+    Pagination: Pagination.extend({
+      defaultProps: {
+        size: 'sm',
+        radius: 'sm',
+        withEdges: false,
+        getControlProps: (control) => ({ 'aria-label': `${control} page` }),
+      },
+    }),
     Tabs: Tabs.extend({ defaultProps: { keepMounted: false } }),
     Menu: Menu.extend({
       defaultProps: { shadow: 'sm', radius: 'md', width: 220, withinPortal: true },
@@ -161,6 +168,7 @@ export const theme = createTheme({
     Modal: Modal.extend({
       defaultProps: {
         centered: true,
+        closeButtonProps: { 'aria-label': 'Close' },
         radius: 'md',
         shadow: 'lg',
         overlayProps: { backgroundOpacity: 0.5, blur: 0, color: '#1f1d1a' },

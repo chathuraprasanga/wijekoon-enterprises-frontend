@@ -53,6 +53,7 @@ const OrdersPage = () => {
     {
       type: 'select' as const,
       key: 'supplier',
+      minWidth: 140,
       label: 'Supplier',
       placeholder: 'All suppliers',
       options: suppliers.items.map((s) => ({ value: s._id, label: s.name })),

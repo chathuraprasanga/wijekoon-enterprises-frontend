@@ -224,8 +224,14 @@ export const AppShell = () => {
                         fw={active ? 600 : 500}
                         onClick={close}
                         styles={{
-                          root: { borderRadius: 6, minHeight: 40 },
+                          root: {
+                            borderRadius: 6,
+                            minHeight: 40,
+                            // Icon rail: no side padding or empty label, so the icon sits centred.
+                            ...(!showLabels && { paddingInline: 0, justifyContent: 'center' }),
+                          },
                           section: showLabels ? undefined : { marginInlineEnd: 0 },
+                          body: showLabels ? undefined : { display: 'none' },
                         }}
                       />
                     );

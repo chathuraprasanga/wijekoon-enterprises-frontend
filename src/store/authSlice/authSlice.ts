@@ -140,7 +140,8 @@ export const tokenRefresh = createAsyncThunk(
       const { auth } = getState() as { auth: AuthState };
       const { data } = await axios.post<{ accessToken: string; refreshToken: string }>(
         `${API_BASE_URL}/auth/user/refresh`,
-        { refreshToken: auth.refreshToken },
+        // Stored first: another tab may have rotated the token since this one loaded it.
+        { refreshToken: getStoredRefreshToken() ?? auth.refreshToken },
       );
       return data;
     } catch (error) {

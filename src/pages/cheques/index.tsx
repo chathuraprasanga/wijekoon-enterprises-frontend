@@ -26,6 +26,8 @@ import { bankDisplay, branchDisplay } from '@/utils/bankData';
 import { useCan } from '@/utils/permissions';
 
 const isReceived = (c: Cheque) => c.kind !== 'issued';
+const isOpen = (c: Cheque) =>
+  isReceived(c) && !['DEPOSITED', 'CLEARED', 'TRANSFERRED'].includes(c.status ?? '');
 
 const ChequesPage = () => {
   const can = useCan();
@@ -168,8 +170,8 @@ const ChequesPage = () => {
       }
       onView={setView}
       onEdit={can('received-cheque:update') ? (cheque) => setForm({ cheque }) : undefined}
-      rowCanEdit={isReceived}
-      rowCanRemove={isReceived}
+      rowCanEdit={isOpen}
+      rowCanRemove={isOpen}
       remove={
         can('received-cheque:delete')
           ? {

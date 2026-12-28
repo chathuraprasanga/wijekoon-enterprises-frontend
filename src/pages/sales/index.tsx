@@ -116,6 +116,7 @@ const SalesPage = () => {
           },
           {
             key: 'customer',
+            minWidth: 140,
             header: 'Customer',
             render: (s) => <CustomerLabel customer={customers.byId.get(s.customer)} />,
           },

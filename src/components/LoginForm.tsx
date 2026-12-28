@@ -61,7 +61,7 @@ export const LoginForm = ({ onSubmit, loading, error }: LoginFormProps) => {
       />
       <Group justify="space-between">
         <Checkbox
-          label="Remember me for 30 days"
+          label="Remember me for 7 days"
           disabled={loading}
           {...form.getInputProps('rememberMe', { type: 'checkbox' })}
         />

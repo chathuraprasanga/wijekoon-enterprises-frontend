@@ -16,6 +16,12 @@ export type Cheque = {
   branchCode: string;
   chequeNumber: string;
   amount: number;
+  /** While returned: why, when the bank told us, when we sent the written demand. */
+  returnReason?: string;
+  returnNoticeDate?: string;
+  demandDate?: string;
+  /** Of a returned cheque: how much was since paid another way. */
+  settledAmount?: number;
   /** Lifecycle; rows from before it existed read as RECEIVED. */
   status?: 'RECEIVED' | 'DEPOSITED' | 'TRANSFERRED' | 'CLEARED' | 'RETURNED' | 'ISSUED';
   transferable?: boolean;
@@ -234,6 +240,21 @@ export const fetchChequeParties = createAsyncThunk(
     try {
       return (await axiosInstance.get<string[]>('/cheques/parties', { params: { direction } }))
         .data;
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error));
+    }
+  },
+);
+
+export const setReturnDetails = createAsyncThunk(
+  'cheque/returnDetails',
+  async (
+    p: { id: string; reason: string; noticeDate: string; demandDate?: string },
+    { rejectWithValue },
+  ) => {
+    try {
+      const { id, ...body } = p;
+      return (await axiosInstance.post(`/cheques/${id}/return-details`, body)).data as Cheque;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error));
     }

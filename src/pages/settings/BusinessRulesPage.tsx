@@ -130,6 +130,7 @@ const BusinessRulesPage = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
+  const [nonce, setNonce] = useState(0);
 
   const apply = useCallback((d: SettingsResponse) => {
     setValues(d.rules);
@@ -148,7 +149,7 @@ const BusinessRulesPage = () => {
       .then(({ data }) => apply(data))
       .catch((e) => setError(getErrorMessage(e)))
       .finally(() => setLoading(false));
-  }, [apply]);
+  }, [apply, nonce]);
 
   const invalid = (r: Rule) => {
     const v = values[r.key];
@@ -209,7 +210,25 @@ const BusinessRulesPage = () => {
   };
 
   if (loading) return <Loader h={240} />;
-  if (error) return <Alert color="red">{error}</Alert>;
+  if (error)
+    return (
+      <Alert color="red" title="Business rules couldn't be loaded">
+        {error}
+        <Button
+          display="block"
+          mt="xs"
+          size="xs"
+          variant="default"
+          onClick={() => {
+            setError('');
+            setLoading(true);
+            setNonce((n) => n + 1);
+          }}
+        >
+          Try again
+        </Button>
+      </Alert>
+    );
 
   return (
     <Stack gap="md">

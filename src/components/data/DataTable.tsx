@@ -8,6 +8,8 @@ export type Column<T> = {
   key: string;
   header: string;
   render: (record: T) => ReactNode;
+  /** Keeps long text readable instead of squeezing it into a tall, narrow cell. */
+  minWidth?: number;
   /** Money, counts and other numbers: right-aligned and tabular. */
   align?: 'right';
   sortable?: boolean;
@@ -35,6 +37,12 @@ type Props<T> = {
   cardActions?: (record: T) => ReactNode;
   caption: string;
 };
+
+const PINNED = {
+  position: 'sticky',
+  right: 0,
+  borderLeft: '1px solid var(--ldg-border)',
+} as const;
 
 export const DataTable = <T,>({
   columns,
@@ -104,7 +112,7 @@ export const DataTable = <T,>({
       <Table
         highlightOnHover={!loading}
         verticalSpacing={0}
-        horizontalSpacing="md"
+        horizontalSpacing="sm"
         aria-busy={loading}
         aria-label={caption}
         styles={{
@@ -160,7 +168,7 @@ export const DataTable = <T,>({
               );
             })}
             {rowActions && (
-              <Table.Th ta="right" scope="col">
+              <Table.Th ta="right" scope="col" style={PINNED}>
                 Actions
               </Table.Th>
             )}
@@ -191,10 +199,14 @@ export const DataTable = <T,>({
                       ta={c.align}
                       className={c.align ? 'num' : undefined}
                     >
-                      {c.render(r)}
+                      {c.minWidth ? <Box miw={c.minWidth}>{c.render(r)}</Box> : c.render(r)}
                     </Table.Td>
                   ))}
-                  {rowActions && <Table.Td ta="right">{rowActions(r)}</Table.Td>}
+                  {rowActions && (
+                    <Table.Td ta="right" style={{ ...PINNED, background: 'var(--ldg-surface)' }}>
+                      {rowActions(r)}
+                    </Table.Td>
+                  )}
                 </Table.Tr>
               ))}
         </Table.Tbody>

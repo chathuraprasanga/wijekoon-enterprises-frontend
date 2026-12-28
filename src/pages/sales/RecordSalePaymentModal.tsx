@@ -8,7 +8,7 @@ import { useAppDispatch } from '@/store/hooks';
 import { type Sale, recordSalePayment } from '@/store/saleSlice/saleSlice';
 import { formatLkr, toYmd } from '@/utils/format';
 import { useCan } from '@/utils/permissions';
-import { saleOutstanding } from './saleLabels';
+import { saleUnpaid } from './saleLabels';
 
 type Props = { sale: Sale; opened: boolean; onClose: () => void; onDone: () => void };
 
@@ -19,7 +19,7 @@ const Form = ({ sale, onClose, onDone }: Omit<Props, 'opened'>) => {
   const dispatch = useAppDispatch();
   // A cheque payment also records a received cheque, so it needs Received Cheques → Create.
   const canCheque = useCan()('received-cheque:create');
-  const room = saleOutstanding(sale);
+  const room = saleUnpaid(sale);
   const [method, setMethod] = useState<'cash' | 'cheque'>('cash');
   const [amount, setAmount] = useState<number | ''>(room);
   const [chequeNumber, setChequeNumber] = useState('');

@@ -62,7 +62,7 @@ export const SettingsLayout = () => {
         action={<Box ref={setActionSlot} />}
       />
       <Tabs value={active} onChange={(v) => v && navigate(`/app/settings/${v}`)} mb="lg">
-        <Tabs.List style={{ flexWrap: 'nowrap', overflowX: 'auto' }}>
+        <Tabs.List>
           {tabs.map((t) => (
             <Tabs.Tab
               key={t.value}

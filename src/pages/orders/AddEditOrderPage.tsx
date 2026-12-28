@@ -151,6 +151,7 @@ const AddEditOrderPage = () => {
   const [error, setError] = useState('');
   // Survive a retry after a half-finished save: never create the order twice, never redo a payment.
   const created = useRef<Order | null>(null);
+  const saveRef = useRef<HTMLButtonElement>(null);
   const paid = useRef<Set<string>>(new Set());
   const keys = useRef<Map<string, string>>(new Map());
 
@@ -538,7 +539,7 @@ const AddEditOrderPage = () => {
       const left = (!id && cashValue > 0 ? 1 : 0) + ours.length + custs.length - paid.current.size;
       setError(
         created.current
-          ? `Order ${created.current.orderNo} was saved, but ${left === 1 ? 'a payment' : 'some payments'} could not be recorded: ${msg}. Save again to retry only what is left.`
+          ? `Order ${created.current.orderNo} was saved, but ${left === 1 ? 'a payment' : 'some payments'} could not be recorded: ${msg.replace(/\.$/, '')}. Save again to retry only what is left.`
           : msg,
       );
       toNotify(
@@ -546,6 +547,8 @@ const AddEditOrderPage = () => {
         msg,
         'ERROR',
       );
+      // the button was disabled while saving: give keyboard users their place back
+      setTimeout(() => saveRef.current?.focus());
     } finally {
       setSaving(false);
     }
@@ -658,6 +661,24 @@ const AddEditOrderPage = () => {
             {editing?.orderStatus === 'cancelled' && (
               <InlineAlert tone="warning" title="This order is cancelled">
                 A cancelled order can&apos;t be edited.
+              </InlineAlert>
+            )}
+            {(suppliers.error || banks.error) && (
+              <InlineAlert
+                tone="danger"
+                title="Some choices couldn't be loaded"
+                action={
+                  <Button
+                    mt="xs"
+                    size="xs"
+                    variant="default"
+                    onClick={() => [suppliers, banks].forEach((l) => l.error && l.reload())}
+                  >
+                    Try again
+                  </Button>
+                }
+              >
+                {suppliers.error || banks.error}
               </InlineAlert>
             )}
             {errors.length > 0 && (
@@ -1425,18 +1446,31 @@ const AddEditOrderPage = () => {
           style={{ borderTop: '1px solid var(--ldg-border)' }}
         >
           {step === 0 ? (
-            <Button variant="default" onClick={() => navigate('/app/orders')} disabled={saving}>
+            <Button
+              key="cancel"
+              variant="default"
+              onClick={() => navigate('/app/orders')}
+              disabled={saving}
+            >
               Cancel
             </Button>
           ) : (
-            <Button variant="default" onClick={() => setStep(0)} disabled={saving}>
+            <Button key="back" variant="default" onClick={() => setStep(0)} disabled={saving}>
               Back
             </Button>
           )}
           {step === 0 ? (
-            <Button type="submit">Next</Button>
+            <Button key="next" type="submit">
+              Next
+            </Button>
           ) : (
-            <Button type="submit" loading={saving} disabled={editing?.orderStatus === 'cancelled'}>
+            <Button
+              key="save"
+              ref={saveRef}
+              type="submit"
+              loading={saving}
+              disabled={editing?.orderStatus === 'cancelled'}
+            >
               {id ? 'Save changes' : 'Create order'}
             </Button>
           )}

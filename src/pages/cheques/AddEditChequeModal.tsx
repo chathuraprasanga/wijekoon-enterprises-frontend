@@ -12,7 +12,7 @@ import type { Customer } from '@/store/customerSlice/customerSlice';
 import type { Sale } from '@/store/saleSlice/saleSlice';
 import { useLookup } from '@/hooks/useLookup';
 import { toNotify } from '@/hooks/toNotify';
-import { customerName, saleOutstanding } from '@/pages/sales/saleLabels';
+import { customerName, saleUnpaid } from '@/pages/sales/saleLabels';
 import { formatLkr, toYmd } from '@/utils/format';
 import { BankBranchSelect } from '@/components/BankBranchSelect';
 import { DepositDateInput } from '@/components/DepositDateInput';
@@ -89,12 +89,12 @@ const ChequeForm = ({ cheque, onClose, onSaved }: Omit<Props, 'opened'>) => {
   // New cheques can only pay what a sale still owes; an edited cheque keeps its own sale in the list.
   const owed = (id: string | null) => {
     const s = sales.items.find((x) => x._id === id);
-    return s ? saleOutstanding(s) : null;
+    return s ? saleUnpaid(s) : null;
   };
   const customerSales = sales.items.filter(
     (s) =>
       s.customer === form.values.customer &&
-      (cheque ? s._id === cheque.sale || saleOutstanding(s) > 0 : saleOutstanding(s) > 0),
+      (cheque ? s._id === cheque.sale || saleUnpaid(s) > 0 : saleUnpaid(s) > 0),
   );
 
   const mono = { input: { fontFamily: 'var(--mantine-font-family-monospace)' } };
@@ -200,7 +200,7 @@ const ChequeForm = ({ cheque, onClose, onSaved }: Omit<Props, 'opened'>) => {
             inputWrapperOrder={['label', 'input', 'description', 'error']}
             data={customerSales.map((s) => ({
               value: s._id,
-              label: `${s.salesId} · owes ${formatLkr(saleOutstanding(s))}`,
+              label: `${s.salesId} · owes ${formatLkr(saleUnpaid(s))}`,
             }))}
             disabled={!form.values.customer || sales.loading}
             nothingFoundMessage="This customer has no unpaid sales"
@@ -208,7 +208,7 @@ const ChequeForm = ({ cheque, onClose, onSaved }: Omit<Props, 'opened'>) => {
             onChange={(v) => {
               form.setFieldValue('sale', v);
               const sale = sales.items.find((s) => s._id === v);
-              if (sale && !cheque) form.setFieldValue('amount', saleOutstanding(sale));
+              if (sale && !cheque) form.setFieldValue('amount', saleUnpaid(sale));
             }}
           />
         </>

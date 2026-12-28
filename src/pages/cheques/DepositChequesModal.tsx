@@ -86,7 +86,8 @@ export const DepositChequesModal = ({ opened, onClose, onDone }: Props) => {
       sortType: 'asc',
     })
       .then((r) => {
-        setItems(r.data);
+        // a returned cheque already paid another way can't go to the bank again
+        setItems(r.data.filter((c) => !c.settledAmount));
         setTotal(r.total);
         setError('');
       })

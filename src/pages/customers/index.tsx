@@ -120,6 +120,7 @@ const CustomersPage = () => {
       columns={[
         {
           key: 'name',
+          minWidth: 140,
           header: 'Name',
           sortable: true,
           primary: true,
