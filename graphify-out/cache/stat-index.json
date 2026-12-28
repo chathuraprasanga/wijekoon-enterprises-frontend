@@ -54,10 +54,10 @@
     }
   },
   "CLAUDE.md": {
-    "size": 8617,
-    "mtime_ns": 1794675809222196411,
-    "indexed_at_ns": 1794886003020719000,
-    "word_count": 989
+    "size": 8692,
+    "mtime_ns": 1795374447660210740,
+    "indexed_at_ns": 1798447732446506000,
+    "word_count": 1000
   },
   "README.md": {
     "size": 2429,
@@ -65,15 +65,6 @@
     "indexed_at_ns": 1788015493012647000,
     "word_count": 212,
     "hashes": { "readme.md": "a1cd5cf3cadcbbb63ced0e1f3e96edd54f44bc5e3241a23cc1c4c98e673f28fe" }
-  },
-  "assets/dev-logo.png": {
-    "size": 105800,
-    "mtime_ns": 1786120501855561210,
-    "indexed_at_ns": 1788015493013705000,
-    "word_count": 3553,
-    "hashes": {
-      "assets/dev-logo.png": "ff498d5681e72ea0921d5b2ca15eb3cba636c98f0f624726a3121f4d4e2e0e98"
-    }
   },
   "config.ts": {
     "size": 68,
@@ -113,10 +104,10 @@
     "word_count": 53
   },
   "index.html": {
-    "size": 379,
-    "mtime_ns": 1795248189379224307,
-    "indexed_at_ns": 1795248190377358000,
-    "word_count": 30
+    "size": 501,
+    "mtime_ns": 1795248436028040649,
+    "indexed_at_ns": 1798447732451548000,
+    "word_count": 39
   },
   "package.json": {
     "size": 1987,
@@ -147,16 +138,16 @@
     "word_count": 24
   },
   "src/components/AppShell.tsx": {
-    "size": 8565,
-    "mtime_ns": 1794675809223621501,
-    "indexed_at_ns": 1794886003024844000,
-    "word_count": 644
+    "size": 10293,
+    "mtime_ns": 1798460429982059627,
+    "indexed_at_ns": 1798475085105047000,
+    "word_count": 802
   },
   "src/components/ForgotPasswordForm.tsx": {
-    "size": 1871,
-    "mtime_ns": 1794675809224914382,
-    "indexed_at_ns": 1794886003027513000,
-    "word_count": 183
+    "size": 1870,
+    "mtime_ns": 1795345612878922565,
+    "indexed_at_ns": 1798447732462340000,
+    "word_count": 184
   },
   "src/components/Loader.tsx": {
     "size": 417,
@@ -165,21 +156,21 @@
     "word_count": 55
   },
   "src/components/LoginForm.tsx": {
-    "size": 2569,
-    "mtime_ns": 1794675809225701469,
-    "indexed_at_ns": 1794886003029145000,
-    "word_count": 241
+    "size": 2567,
+    "mtime_ns": 1798461069703191865,
+    "indexed_at_ns": 1798475085109043000,
+    "word_count": 242
   },
   "src/components/OtpForm.tsx": {
     "size": 3045,
-    "mtime_ns": 1794675809225864678,
-    "indexed_at_ns": 1794886003029382000,
+    "mtime_ns": 1795345612882188692,
+    "indexed_at_ns": 1798447732464466000,
     "word_count": 276
   },
   "src/components/ResetPasswordForm.tsx": {
     "size": 2062,
-    "mtime_ns": 1794675809226314306,
-    "indexed_at_ns": 1794886003030061000,
+    "mtime_ns": 1795345612880448346,
+    "indexed_at_ns": 1798447732465564000,
     "word_count": 193
   },
   "src/components/ThemeToggle.tsx": {
@@ -189,9 +180,9 @@
     "word_count": 80
   },
   "src/hooks/notifyConfig.tsx": {
-    "size": 1004,
-    "mtime_ns": 1794675809227856354,
-    "indexed_at_ns": 1794886003032730000,
+    "size": 1003,
+    "mtime_ns": 1795328667559650576,
+    "indexed_at_ns": 1798447732471272000,
     "word_count": 127
   },
   "src/hooks/toNotify.tsx": {
@@ -201,10 +192,10 @@
     "word_count": 91
   },
   "src/interceptors/axiosInterceptor.ts": {
-    "size": 1418,
-    "mtime_ns": 1790700685342436609,
-    "indexed_at_ns": 1790704268630036000,
-    "word_count": 136
+    "size": 1499,
+    "mtime_ns": 1795328667560363412,
+    "indexed_at_ns": 1798447732473860000,
+    "word_count": 149
   },
   "src/layouts/AppLayout.tsx": {
     "size": 110,
@@ -213,10 +204,10 @@
     "word_count": 17
   },
   "src/layouts/AuthSplitLayout.tsx": {
-    "size": 1678,
-    "mtime_ns": 1794885931040721623,
-    "indexed_at_ns": 1794886003034578000,
-    "word_count": 166
+    "size": 1690,
+    "mtime_ns": 1795328667560590413,
+    "indexed_at_ns": 1798447732474395000,
+    "word_count": 167
   },
   "src/main.tsx": {
     "size": 1384,
@@ -225,10 +216,10 @@
     "word_count": 108
   },
   "src/pages/DashboardPage.tsx": {
-    "size": 9007,
-    "mtime_ns": 1794675809229428320,
-    "indexed_at_ns": 1794886003035424000,
-    "word_count": 802
+    "size": 22164,
+    "mtime_ns": 1795871627900440785,
+    "indexed_at_ns": 1798447732475749000,
+    "word_count": 1885
   },
   "src/pages/ForgotPasswordPage.tsx": {
     "size": 1048,
@@ -255,16 +246,16 @@
     "word_count": 231
   },
   "src/routes.tsx": {
-    "size": 3398,
-    "mtime_ns": 1795248189382160267,
-    "indexed_at_ns": 1795248190391139000,
-    "word_count": 328
+    "size": 9928,
+    "mtime_ns": 1795677475178767896,
+    "indexed_at_ns": 1798447732496561000,
+    "word_count": 685
   },
   "src/store/authSlice/authSlice.ts": {
-    "size": 7195,
-    "mtime_ns": 1794675809234759928,
-    "indexed_at_ns": 1794886003044568000,
-    "word_count": 789
+    "size": 7963,
+    "mtime_ns": 1798459980168317313,
+    "indexed_at_ns": 1798475085135965000,
+    "word_count": 902
   },
   "src/store/hooks.ts": {
     "size": 252,
@@ -273,10 +264,10 @@
     "word_count": 25
   },
   "src/store/store.ts": {
-    "size": 1018,
-    "mtime_ns": 1794675809235383806,
-    "indexed_at_ns": 1794886003046304000,
-    "word_count": 81
+    "size": 1179,
+    "mtime_ns": 1795374447732176835,
+    "indexed_at_ns": 1798447732499608000,
+    "word_count": 93
   },
   "src/utils/apiBaseUrl.ts": {
     "size": 70,
@@ -285,10 +276,10 @@
     "word_count": 5
   },
   "src/utils/authChecker.ts": {
-    "size": 932,
-    "mtime_ns": 1790704296321098602,
-    "indexed_at_ns": 1790706434924636000,
-    "word_count": 111
+    "size": 1558,
+    "mtime_ns": 1795328667567607062,
+    "indexed_at_ns": 1798447732501119000,
+    "word_count": 166
   },
   "src/utils/authStorage.ts": {
     "size": 1182,
@@ -342,10 +333,10 @@
     "word_count": 52
   },
   "vite.config.ts": {
-    "size": 1214,
-    "mtime_ns": 1794675809236583520,
-    "indexed_at_ns": 1794886003049575000,
-    "word_count": 136
+    "size": 1242,
+    "mtime_ns": 1795506767507310631,
+    "indexed_at_ns": 1798447732504858000,
+    "word_count": 141
   },
   ".husky/post-checkout": {
     "size": 10981,
@@ -365,18 +356,6 @@
       ".husky/post-commit": "85b67340f58e911395973f80bd7b8cba0d710de127b4a1cc77d6f331cdf2d6c1"
     }
   },
-  "assets/company-logo.jpg": {
-    "size": 472530,
-    "mtime_ns": 1788028284029841734,
-    "indexed_at_ns": 1790704268601052000,
-    "word_count": 17008
-  },
-  "assets/company-logo.png": {
-    "size": 419462,
-    "mtime_ns": 1788028284031809346,
-    "indexed_at_ns": 1790704268607821000,
-    "word_count": 15473
-  },
   "src/components/PageHeader.tsx": {
     "size": 3341,
     "mtime_ns": 1794675809226025762,
@@ -384,34 +363,34 @@
     "word_count": 381
   },
   "src/pages/customers/index.tsx": {
-    "size": 6914,
-    "mtime_ns": 1794675823969635364,
-    "indexed_at_ns": 1794886003038125000,
-    "word_count": 584
+    "size": 8245,
+    "mtime_ns": 1798461266075898392,
+    "indexed_at_ns": 1798475085122591000,
+    "word_count": 680
   },
   "src/pages/orders/index.tsx": {
-    "size": 1274,
-    "mtime_ns": 1794675809231790581,
-    "indexed_at_ns": 1794886003039927000,
-    "word_count": 120
+    "size": 12321,
+    "mtime_ns": 1798461266076725392,
+    "indexed_at_ns": 1798475085127816000,
+    "word_count": 994
   },
   "src/pages/products/index.tsx": {
-    "size": 7286,
-    "mtime_ns": 1794675809232225375,
-    "indexed_at_ns": 1794886003040559000,
-    "word_count": 636
+    "size": 8056,
+    "mtime_ns": 1798461266076094558,
+    "indexed_at_ns": 1798475085129081000,
+    "word_count": 695
   },
   "src/pages/sales/index.tsx": {
-    "size": 8392,
-    "mtime_ns": 1794675809232408626,
-    "indexed_at_ns": 1794886003040924000,
-    "word_count": 617
+    "size": 11762,
+    "mtime_ns": 1798461266076397642,
+    "indexed_at_ns": 1798475085130687000,
+    "word_count": 875
   },
   "src/pages/suppliers/index.tsx": {
-    "size": 5871,
-    "mtime_ns": 1794675809234271884,
-    "indexed_at_ns": 1794886003044110000,
-    "word_count": 530
+    "size": 6613,
+    "mtime_ns": 1798461266076240267,
+    "indexed_at_ns": 1798475085135437000,
+    "word_count": 584
   },
   ".claude/skills/build-admin-panel/SKILL.md": {
     "size": 8935,
@@ -442,64 +421,64 @@
     }
   },
   "src/layouts/SettingsLayout.tsx": {
-    "size": 1544,
-    "mtime_ns": 1794675809229076860,
-    "indexed_at_ns": 1794886003034892000,
-    "word_count": 179
+    "size": 2854,
+    "mtime_ns": 1798461069702309781,
+    "indexed_at_ns": 1798475085116539000,
+    "word_count": 305
   },
   "src/pages/customers/AddEditCustomerModal.tsx": {
-    "size": 4301,
-    "mtime_ns": 1794675809230311574,
-    "indexed_at_ns": 1794886003037232000,
-    "word_count": 404
+    "size": 6037,
+    "mtime_ns": 1795803986364566431,
+    "indexed_at_ns": 1798447732479571000,
+    "word_count": 540
   },
   "src/pages/products/AddEditProductModal.tsx": {
-    "size": 6241,
-    "mtime_ns": 1794675809232020499,
-    "indexed_at_ns": 1794886003040163000,
-    "word_count": 628
+    "size": 6667,
+    "mtime_ns": 1795804539578986547,
+    "indexed_at_ns": 1798447732487560000,
+    "word_count": 680
   },
   "src/pages/settings/AddEditRolePage.tsx": {
-    "size": 10700,
-    "mtime_ns": 1794675809232755836,
-    "indexed_at_ns": 1794886003041549000,
-    "word_count": 839
+    "size": 12284,
+    "mtime_ns": 1795460520573861232,
+    "indexed_at_ns": 1798447732490328000,
+    "word_count": 1008
   },
   "src/pages/settings/AddEditUserModal.tsx": {
-    "size": 4741,
-    "mtime_ns": 1794675809232955795,
-    "indexed_at_ns": 1794886003041927000,
-    "word_count": 464
+    "size": 5282,
+    "mtime_ns": 1795803986366427556,
+    "indexed_at_ns": 1798447732490661000,
+    "word_count": 522
   },
   "src/pages/settings/ProfilePage.tsx": {
-    "size": 10823,
-    "mtime_ns": 1794675861064831324,
-    "indexed_at_ns": 1794886003042269000,
-    "word_count": 954
+    "size": 10927,
+    "mtime_ns": 1795803986365722264,
+    "indexed_at_ns": 1798447732494354000,
+    "word_count": 965
   },
   "src/pages/settings/RolesPage.tsx": {
-    "size": 6028,
-    "mtime_ns": 1794675809233383213,
-    "indexed_at_ns": 1794886003042639000,
-    "word_count": 560
+    "size": 6350,
+    "mtime_ns": 1795374447717162729,
+    "indexed_at_ns": 1798447732494688000,
+    "word_count": 588
   },
   "src/pages/settings/UsersPage.tsx": {
-    "size": 8182,
-    "mtime_ns": 1794675809233751757,
-    "indexed_at_ns": 1794886003042998000,
-    "word_count": 732
+    "size": 11870,
+    "mtime_ns": 1795680672467889263,
+    "indexed_at_ns": 1798447732495644000,
+    "word_count": 1018
   },
   "src/pages/suppliers/AddEditSupplierModal.tsx": {
-    "size": 4166,
-    "mtime_ns": 1794675809234046175,
-    "indexed_at_ns": 1794886003043391000,
-    "word_count": 395
+    "size": 4383,
+    "mtime_ns": 1795440540288233327,
+    "indexed_at_ns": 1798447732495987000,
+    "word_count": 410
   },
   "src/store/customerSlice/customerSlice.ts": {
-    "size": 3533,
-    "mtime_ns": 1794675799393732847,
-    "indexed_at_ns": 1794886003045085000,
-    "word_count": 378
+    "size": 4129,
+    "mtime_ns": 1795328667567176978,
+    "indexed_at_ns": 1798447732497794000,
+    "word_count": 450
   },
   "src/store/permissionSlice/permissionSlice.ts": {
     "size": 995,
@@ -526,16 +505,16 @@
     "word_count": 362
   },
   "src/store/userSlice/userSlice.ts": {
-    "size": 3666,
-    "mtime_ns": 1794675809235568890,
-    "indexed_at_ns": 1794886003046720000,
-    "word_count": 407
+    "size": 5183,
+    "mtime_ns": 1795680627142859876,
+    "indexed_at_ns": 1798447732500131000,
+    "word_count": 576
   },
   "src/utils/permissionLabels.ts": {
-    "size": 602,
-    "mtime_ns": 1794675809236275310,
-    "indexed_at_ns": 1794886003048250000,
-    "word_count": 63
+    "size": 1037,
+    "mtime_ns": 1795803151634158318,
+    "indexed_at_ns": 1798447732502516000,
+    "word_count": 111
   },
   "src/components/AuthFormShell.tsx": {
     "size": 707,
@@ -569,8 +548,8 @@
   },
   "src/components/DetailList.tsx": {
     "size": 1258,
-    "mtime_ns": 1794675809224474214,
-    "indexed_at_ns": 1794886003026841000,
+    "mtime_ns": 1795374447662739550,
+    "indexed_at_ns": 1798447732461648000,
     "word_count": 147
   },
   "src/components/EmptyState.tsx": {
@@ -586,10 +565,10 @@
     "word_count": 82
   },
   "src/components/FormModal.tsx": {
-    "size": 4431,
-    "mtime_ns": 1794675809225056633,
-    "indexed_at_ns": 1794886003027828000,
-    "word_count": 465
+    "size": 3546,
+    "mtime_ns": 1795374447664163810,
+    "indexed_at_ns": 1798447732462623000,
+    "word_count": 392
   },
   "src/components/InlineAlert.tsx": {
     "size": 1304,
@@ -598,10 +577,10 @@
     "word_count": 153
   },
   "src/components/LocationMap.tsx": {
-    "size": 3196,
-    "mtime_ns": 1794675823969233195,
-    "indexed_at_ns": 1794886003028775000,
-    "word_count": 282
+    "size": 2875,
+    "mtime_ns": 1795328667555972105,
+    "indexed_at_ns": 1798447732463331000,
+    "word_count": 249
   },
   "src/components/PasswordUpdated.tsx": {
     "size": 991,
@@ -610,22 +589,22 @@
     "word_count": 107
   },
   "src/components/ResponsiveModal.tsx": {
-    "size": 1401,
-    "mtime_ns": 1794675809226458931,
-    "indexed_at_ns": 1794886003030284000,
-    "word_count": 166
+    "size": 1058,
+    "mtime_ns": 1795374447669818559,
+    "indexed_at_ns": 1798447732465861000,
+    "word_count": 123
   },
   "src/components/SectionCard.tsx": {
-    "size": 1109,
-    "mtime_ns": 1794675809226608390,
-    "indexed_at_ns": 1794886003030527000,
-    "word_count": 127
+    "size": 1203,
+    "mtime_ns": 1795374447670190936,
+    "indexed_at_ns": 1798447732466140000,
+    "word_count": 139
   },
   "src/components/StatusBadge.tsx": {
-    "size": 2437,
-    "mtime_ns": 1794675809226772766,
-    "indexed_at_ns": 1794886003030753000,
-    "word_count": 300
+    "size": 3502,
+    "mtime_ns": 1795581492154845642,
+    "indexed_at_ns": 1798447732466694000,
+    "word_count": 415
   },
   "src/components/StatusSection.tsx": {
     "size": 1137,
@@ -634,34 +613,34 @@
     "word_count": 121
   },
   "src/components/Wordmark.tsx": {
-    "size": 863,
-    "mtime_ns": 1794885931037046647,
-    "indexed_at_ns": 1794886003031420000,
-    "word_count": 97
+    "size": 802,
+    "mtime_ns": 1795328667558214072,
+    "indexed_at_ns": 1798447732467941000,
+    "word_count": 105
   },
   "src/components/data/DataTable.tsx": {
-    "size": 7152,
-    "mtime_ns": 1794675809227375435,
-    "indexed_at_ns": 1794886003031733000,
-    "word_count": 626
+    "size": 7580,
+    "mtime_ns": 1798461266076877059,
+    "indexed_at_ns": 1798475085112601000,
+    "word_count": 673
   },
   "src/components/data/ListPage.tsx": {
-    "size": 14435,
-    "mtime_ns": 1794675809227549811,
-    "indexed_at_ns": 1794886003032105000,
-    "word_count": 1170
+    "size": 18002,
+    "mtime_ns": 1795874995107144567,
+    "indexed_at_ns": 1798447732468453000,
+    "word_count": 1477
   },
   "src/components/data/ListToolbar.tsx": {
-    "size": 3282,
-    "mtime_ns": 1794675809227682270,
-    "indexed_at_ns": 1794886003032501000,
-    "word_count": 308
+    "size": 5576,
+    "mtime_ns": 1795328667558889074,
+    "indexed_at_ns": 1798447732468834000,
+    "word_count": 528
   },
   "src/hooks/useActiveToggle.ts": {
-    "size": 915,
-    "mtime_ns": 1794675809228191439,
-    "indexed_at_ns": 1794886003033169000,
-    "word_count": 116
+    "size": 922,
+    "mtime_ns": 1795374447676823692,
+    "indexed_at_ns": 1798447732471896000,
+    "word_count": 117
   },
   "src/hooks/useErrorSummary.ts": {
     "size": 411,
@@ -676,28 +655,28 @@
     "word_count": 382
   },
   "src/hooks/useLookup.ts": {
-    "size": 1113,
-    "mtime_ns": 1794675809228571691,
-    "indexed_at_ns": 1794886003033931000,
-    "word_count": 151
+    "size": 1294,
+    "mtime_ns": 1798463324910907878,
+    "indexed_at_ns": 1798475085115294000,
+    "word_count": 176
   },
   "src/pages/cheques/AddEditChequeModal.tsx": {
-    "size": 6698,
-    "mtime_ns": 1794675809229980531,
-    "indexed_at_ns": 1794886003036548000,
-    "word_count": 633
+    "size": 9528,
+    "mtime_ns": 1798452143062346817,
+    "indexed_at_ns": 1798475085119215000,
+    "word_count": 957
   },
   "src/pages/cheques/index.tsx": {
-    "size": 4093,
-    "mtime_ns": 1794675809230119365,
-    "indexed_at_ns": 1794886003036974000,
-    "word_count": 394
+    "size": 10986,
+    "mtime_ns": 1798461266076560725,
+    "indexed_at_ns": 1798475085121480000,
+    "word_count": 986
   },
   "src/pages/customers/CustomerDetailPage.tsx": {
-    "size": 11434,
-    "mtime_ns": 1794675809230453491,
-    "indexed_at_ns": 1794886003037543000,
-    "word_count": 864
+    "size": 12348,
+    "mtime_ns": 1795457739917517984,
+    "indexed_at_ns": 1798447732479878000,
+    "word_count": 942
   },
   "src/pages/errors/AppNotFound.tsx": {
     "size": 1076,
@@ -712,10 +691,10 @@
     "word_count": 179
   },
   "src/pages/errors/ForbiddenPage.tsx": {
-    "size": 1033,
-    "mtime_ns": 1794675809231142411,
-    "indexed_at_ns": 1794886003038986000,
-    "word_count": 131
+    "size": 1115,
+    "mtime_ns": 1795328667563945300,
+    "indexed_at_ns": 1798447732484232000,
+    "word_count": 144
   },
   "src/pages/errors/NotFoundPage.tsx": {
     "size": 435,
@@ -736,39 +715,435 @@
     "word_count": 106
   },
   "src/pages/sales/saleLabels.ts": {
-    "size": 385,
-    "mtime_ns": 1794675809232535585,
-    "indexed_at_ns": 1794886003041316000,
-    "word_count": 44
+    "size": 1878,
+    "mtime_ns": 1798452138085659398,
+    "indexed_at_ns": 1798475085131026000,
+    "word_count": 260
   },
   "src/store/chequeSlice/chequeSlice.ts": {
-    "size": 3130,
-    "mtime_ns": 1794675809234989763,
-    "indexed_at_ns": 1794886003044833000,
-    "word_count": 354
+    "size": 7872,
+    "mtime_ns": 1798452739399664951,
+    "indexed_at_ns": 1798475085136524000,
+    "word_count": 939
   },
   "src/store/saleSlice/saleSlice.ts": {
-    "size": 2503,
-    "mtime_ns": 1794675809235202472,
-    "indexed_at_ns": 1794886003046080000,
-    "word_count": 281
+    "size": 5126,
+    "mtime_ns": 1798452138085980565,
+    "indexed_at_ns": 1798475085138217000,
+    "word_count": 595
   },
   "src/theme/index.ts": {
-    "size": 11221,
-    "mtime_ns": 1794675809235798600,
-    "indexed_at_ns": 1794886003046941000,
-    "word_count": 1011
+    "size": 10770,
+    "mtime_ns": 1798461069702897156,
+    "indexed_at_ns": 1798475085139177000,
+    "word_count": 952
   },
   "src/utils/format.ts": {
-    "size": 2094,
-    "mtime_ns": 1794675809236106185,
-    "indexed_at_ns": 1794886003047849000,
-    "word_count": 305
+    "size": 2899,
+    "mtime_ns": 1795680672468721017,
+    "indexed_at_ns": 1798447732501852000,
+    "word_count": 412
   },
   "src/utils/validators.ts": {
-    "size": 973,
-    "mtime_ns": 1794675809236408769,
-    "indexed_at_ns": 1794886003048641000,
-    "word_count": 136
+    "size": 1248,
+    "mtime_ns": 1795803980862004672,
+    "indexed_at_ns": 1798447732503713000,
+    "word_count": 167
+  },
+  "docs/CLAUDE_DESIGN_PROMPT_FRONTEND.md": {
+    "size": 26430,
+    "mtime_ns": 1795361767049903332,
+    "indexed_at_ns": 1798447732623912000,
+    "word_count": 3909,
+    "hashes": {
+      "docs/CLAUDE_DESIGN_PROMPT_FRONTEND.md": "dd513136765380845ce8d47489105460b74c49a1fb86416c6dc8cccb40683b29"
+    }
+  },
+  "public/favicon.svg": {
+    "size": 2062,
+    "mtime_ns": 1795328667552014258,
+    "indexed_at_ns": 1798447732454375000,
+    "word_count": 295
+  },
+  "public/legacy/favicon-legacy.svg": {
+    "size": 537,
+    "mtime_ns": 1795328667553197012,
+    "indexed_at_ns": 1798447732456166000,
+    "word_count": 63
+  },
+  "src/assets/brand/logo-dark.svg": {
+    "size": 9048,
+    "mtime_ns": 1795328667553618306,
+    "indexed_at_ns": 1798447732457065000,
+    "word_count": 1045
+  },
+  "src/assets/brand/logo-light.svg": {
+    "size": 9048,
+    "mtime_ns": 1795328667553958015,
+    "indexed_at_ns": 1798447732457862000,
+    "word_count": 1045
+  },
+  "src/assets/brand/logo-white.svg": {
+    "size": 8586,
+    "mtime_ns": 1795328667554462600,
+    "indexed_at_ns": 1798447732458552000,
+    "word_count": 977
+  },
+  "src/components/ActivityDrawer.tsx": {
+    "size": 3322,
+    "mtime_ns": 1795374447660775078,
+    "indexed_at_ns": 1798447732459092000,
+    "word_count": 388
+  },
+  "src/components/BankBranchSelect.tsx": {
+    "size": 2761,
+    "mtime_ns": 1795374447661917419,
+    "indexed_at_ns": 1798447732460414000,
+    "word_count": 293
+  },
+  "src/components/CustomerLabel.tsx": {
+    "size": 236,
+    "mtime_ns": 1795875683152603807,
+    "indexed_at_ns": 1798447732460901000,
+    "word_count": 28
+  },
+  "src/components/DepositDateInput.tsx": {
+    "size": 2069,
+    "mtime_ns": 1795374447662264130,
+    "indexed_at_ns": 1798447732461162000,
+    "word_count": 257
+  },
+  "src/components/LocationPicker.tsx": {
+    "size": 8988,
+    "mtime_ns": 1795374447666979872,
+    "indexed_at_ns": 1798447732463606000,
+    "word_count": 944
+  },
+  "src/components/NotificationsBell.tsx": {
+    "size": 6919,
+    "mtime_ns": 1795374447668880094,
+    "indexed_at_ns": 1798447732464177000,
+    "word_count": 642
+  },
+  "src/components/RequireAccess.tsx": {
+    "size": 987,
+    "mtime_ns": 1795374447669403597,
+    "indexed_at_ns": 1798447732465260000,
+    "word_count": 141
+  },
+  "src/components/SideDrawer.tsx": {
+    "size": 827,
+    "mtime_ns": 1795374447670543981,
+    "indexed_at_ns": 1798447732466415000,
+    "word_count": 112
+  },
+  "src/components/SystemGate.tsx": {
+    "size": 1948,
+    "mtime_ns": 1795328667557993362,
+    "indexed_at_ns": 1798447732467194000,
+    "word_count": 233
+  },
+  "src/components/TestModeBanner.tsx": {
+    "size": 1388,
+    "mtime_ns": 1795680650972166393,
+    "indexed_at_ns": 1798447732467463000,
+    "word_count": 166
+  },
+  "src/components/data/filterKeys.ts": {
+    "size": 214,
+    "mtime_ns": 1795328667559108491,
+    "indexed_at_ns": 1798447732469138000,
+    "word_count": 34
+  },
+  "src/components/mapPin.ts": {
+    "size": 1415,
+    "mtime_ns": 1795328667559434117,
+    "indexed_at_ns": 1798447732469393000,
+    "word_count": 150
+  },
+  "src/data/banks.json": {
+    "size": 261144,
+    "mtime_ns": 1795374447673105957,
+    "indexed_at_ns": 1798447732622853000,
+    "word_count": 23607,
+    "hashes": {
+      "src/data/banks.json": "f683599dd8d9df81dd724f3e6ad3d4262277bb3e57fbd8d0c0d638a5ae469fce"
+    }
+  },
+  "src/hooks/useBusinessRules.ts": {
+    "size": 2128,
+    "mtime_ns": 1795374447678934540,
+    "indexed_at_ns": 1798447732472208000,
+    "word_count": 263
+  },
+  "src/hooks/useSystemStatus.ts": {
+    "size": 477,
+    "mtime_ns": 1795328667559858494,
+    "indexed_at_ns": 1798447732473329000,
+    "word_count": 57
+  },
+  "src/pages/ChangePasswordRequiredPage.tsx": {
+    "size": 3794,
+    "mtime_ns": 1795345612883973493,
+    "indexed_at_ns": 1798447732475158000,
+    "word_count": 378
+  },
+  "src/pages/CreateSuperAdminPage.tsx": {
+    "size": 5761,
+    "mtime_ns": 1795374447687531643,
+    "indexed_at_ns": 1798447732475452000,
+    "word_count": 567
+  },
+  "src/pages/SystemSetupRequiredPage.tsx": {
+    "size": 1010,
+    "mtime_ns": 1795328667562151669,
+    "indexed_at_ns": 1798447732476760000,
+    "word_count": 119
+  },
+  "src/pages/cheques/ChequeDetailDialog.tsx": {
+    "size": 8395,
+    "mtime_ns": 1798452759054262398,
+    "indexed_at_ns": 1798475085119717000,
+    "word_count": 748
+  },
+  "src/pages/cheques/DepositChequesModal.tsx": {
+    "size": 8163,
+    "mtime_ns": 1798452161368983414,
+    "indexed_at_ns": 1798475085120070000,
+    "word_count": 734
+  },
+  "src/pages/cheques/IssueChequeModal.tsx": {
+    "size": 8620,
+    "mtime_ns": 1795804539578715255,
+    "indexed_at_ns": 1798447732478285000,
+    "word_count": 831
+  },
+  "src/pages/cheques/IssuedChequeDialog.tsx": {
+    "size": 5382,
+    "mtime_ns": 1795582329320011766,
+    "indexed_at_ns": 1798447732478621000,
+    "word_count": 508
+  },
+  "src/pages/cheques/PartyField.tsx": {
+    "size": 1844,
+    "mtime_ns": 1795440745211303445,
+    "indexed_at_ns": 1798447732478937000,
+    "word_count": 213
+  },
+  "src/pages/dashboard/ChartCard.tsx": {
+    "size": 3058,
+    "mtime_ns": 1795598867274539919,
+    "indexed_at_ns": 1798447732480535000,
+    "word_count": 332
+  },
+  "src/pages/dashboard/ChartTip.tsx": {
+    "size": 1883,
+    "mtime_ns": 1795871627900238118,
+    "indexed_at_ns": 1798447732480832000,
+    "word_count": 229
+  },
+  "src/pages/dashboard/DashboardFilters.tsx": {
+    "size": 4005,
+    "mtime_ns": 1795599030063810232,
+    "indexed_at_ns": 1798447732481119000,
+    "word_count": 368
+  },
+  "src/pages/dashboard/KpiTile.tsx": {
+    "size": 3517,
+    "mtime_ns": 1795682259636911798,
+    "indexed_at_ns": 1798447732481413000,
+    "word_count": 372
+  },
+  "src/pages/dashboard/chartKinds.ts": {
+    "size": 1333,
+    "mtime_ns": 1795871627899975117,
+    "indexed_at_ns": 1798447732481825000,
+    "word_count": 185
+  },
+  "src/pages/dashboard/charts.tsx": {
+    "size": 22797,
+    "mtime_ns": 1795682309169742275,
+    "indexed_at_ns": 1798447732482203000,
+    "word_count": 2415
+  },
+  "src/pages/dashboard/dashboardApi.ts": {
+    "size": 1642,
+    "mtime_ns": 1795598781413088371,
+    "indexed_at_ns": 1798447732482837000,
+    "word_count": 239
+  },
+  "src/pages/dashboard/dashboardUtils.ts": {
+    "size": 3808,
+    "mtime_ns": 1795682309169320274,
+    "indexed_at_ns": 1798447732483141000,
+    "word_count": 627
+  },
+  "src/pages/dashboard/useChartTip.ts": {
+    "size": 1348,
+    "mtime_ns": 1795598939278499975,
+    "indexed_at_ns": 1798447732483461000,
+    "word_count": 191
+  },
+  "src/pages/orders/AddEditOrderPage.tsx": {
+    "size": 63325,
+    "mtime_ns": 1798463325503022693,
+    "indexed_at_ns": 1798475085126577000,
+    "word_count": 5236
+  },
+  "src/pages/orders/OrderDetailPage.tsx": {
+    "size": 14703,
+    "mtime_ns": 1798461266074011724,
+    "indexed_at_ns": 1798475085127220000,
+    "word_count": 983
+  },
+  "src/pages/orders/RecordPaymentModal.tsx": {
+    "size": 13543,
+    "mtime_ns": 1795460865715077257,
+    "indexed_at_ns": 1798447732486252000,
+    "word_count": 1231
+  },
+  "src/pages/orders/orderBadges.tsx": {
+    "size": 1411,
+    "mtime_ns": 1795374447699288810,
+    "indexed_at_ns": 1798447732486945000,
+    "word_count": 165
+  },
+  "src/pages/orders/orderLabels.ts": {
+    "size": 219,
+    "mtime_ns": 1795460763234670160,
+    "indexed_at_ns": 1798447732487281000,
+    "word_count": 23
+  },
+  "src/pages/sales/AddEditSalePage.tsx": {
+    "size": 42309,
+    "mtime_ns": 1798463325401632464,
+    "indexed_at_ns": 1798475085129478000,
+    "word_count": 3719
+  },
+  "src/pages/sales/RecordSalePaymentModal.tsx": {
+    "size": 4943,
+    "mtime_ns": 1798452138086850566,
+    "indexed_at_ns": 1798475085130032000,
+    "word_count": 491
+  },
+  "src/pages/sales/SaleDetailPage.tsx": {
+    "size": 15347,
+    "mtime_ns": 1798461354220239719,
+    "indexed_at_ns": 1798475085130341000,
+    "word_count": 1065
+  },
+  "src/pages/settings/AddEditBankModal.tsx": {
+    "size": 5016,
+    "mtime_ns": 1795442939267621346,
+    "indexed_at_ns": 1798447732490022000,
+    "word_count": 455
+  },
+  "src/pages/settings/AuditDetailDialog.tsx": {
+    "size": 8171,
+    "mtime_ns": 1795328667565685556,
+    "indexed_at_ns": 1798447732490979000,
+    "word_count": 795
+  },
+  "src/pages/settings/AuditLogsPage.tsx": {
+    "size": 6935,
+    "mtime_ns": 1795328667565871890,
+    "indexed_at_ns": 1798447732491314000,
+    "word_count": 716
+  },
+  "src/pages/settings/BankDetailPage.tsx": {
+    "size": 8364,
+    "mtime_ns": 1795374447707487160,
+    "indexed_at_ns": 1798447732491718000,
+    "word_count": 700
+  },
+  "src/pages/settings/BanksPage.tsx": {
+    "size": 4679,
+    "mtime_ns": 1795374447709379882,
+    "indexed_at_ns": 1798447732492638000,
+    "word_count": 470
+  },
+  "src/pages/settings/BusinessRulesPage.tsx": {
+    "size": 13366,
+    "mtime_ns": 1798463324912094087,
+    "indexed_at_ns": 1798475085132971000,
+    "word_count": 1340
+  },
+  "src/pages/settings/DataClearModal.tsx": {
+    "size": 6516,
+    "mtime_ns": 1795677475495996208,
+    "indexed_at_ns": 1798447732493390000,
+    "word_count": 610
+  },
+  "src/pages/settings/DataClearPage.tsx": {
+    "size": 2237,
+    "mtime_ns": 1795677475506210867,
+    "indexed_at_ns": 1798447732493717000,
+    "word_count": 253
+  },
+  "src/pages/settings/NotificationsAdminPage.tsx": {
+    "size": 8389,
+    "mtime_ns": 1795374447713696079,
+    "indexed_at_ns": 1798447732494020000,
+    "word_count": 855
+  },
+  "src/pages/settings/SendNotificationModal.tsx": {
+    "size": 6307,
+    "mtime_ns": 1795804405903153296,
+    "indexed_at_ns": 1798447732495015000,
+    "word_count": 638
+  },
+  "src/pages/settings/TestUserModal.tsx": {
+    "size": 4083,
+    "mtime_ns": 1795681331850232791,
+    "indexed_at_ns": 1798447732495346000,
+    "word_count": 425
+  },
+  "src/store/bankSlice/bankSlice.ts": {
+    "size": 3520,
+    "mtime_ns": 1795374447726754172,
+    "indexed_at_ns": 1798447732497186000,
+    "word_count": 390
+  },
+  "src/store/orderSlice/orderSlice.ts": {
+    "size": 7162,
+    "mtime_ns": 1795507879824989265,
+    "indexed_at_ns": 1798447732498314000,
+    "word_count": 774
+  },
+  "src/utils/bankData.ts": {
+    "size": 896,
+    "mtime_ns": 1795374447733220926,
+    "indexed_at_ns": 1798447732501593000,
+    "word_count": 137
+  },
+  "src/utils/permissions.ts": {
+    "size": 794,
+    "mtime_ns": 1795457739916126980,
+    "indexed_at_ns": 1798447732502867000,
+    "word_count": 110
+  },
+  "src/utils/systemApi.ts": {
+    "size": 670,
+    "mtime_ns": 1795328667568616233,
+    "indexed_at_ns": 1798447732503156000,
+    "word_count": 89
+  },
+  "src/utils/timeAgo.ts": {
+    "size": 469,
+    "mtime_ns": 1795328667568778941,
+    "indexed_at_ns": 1798447732503441000,
+    "word_count": 74
+  },
+  "src/pages/cheques/ReturnDetailsModal.tsx": {
+    "size": 3160,
+    "mtime_ns": 1798452759054054982,
+    "indexed_at_ns": 1798475085121155000,
+    "word_count": 328
+  },
+  "src/pages/cheques/returnReasons.ts": {
+    "size": 413,
+    "mtime_ns": 1798452759053909898,
+    "indexed_at_ns": 1798475085121843000,
+    "word_count": 54
   }
 }
