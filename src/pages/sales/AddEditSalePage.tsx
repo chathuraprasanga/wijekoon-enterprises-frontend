@@ -365,7 +365,7 @@ const AddEditSalePage = () => {
       const sale = created.current;
       // Cheques removed while editing are deleted; kept ones updated in place; new ones created.
       for (const cid of [...removed.current]) {
-        await dispatch(deleteCheque(cid)).unwrap();
+        await dispatch(deleteCheque({ id: cid, keepSale: true })).unwrap();
         removed.current = removed.current.filter((x) => x !== cid);
       }
       for (const c of cheques.filter((c) => !c.saved)) {
@@ -379,7 +379,7 @@ const AddEditSalePage = () => {
           amount: n(c.amount),
           ...(c.override && { overrideDepositLimit: true }),
         };
-        if (c.id) await dispatch(updateCheque({ _id: c.id, ...payload })).unwrap();
+        if (c.id) await dispatch(updateCheque({ _id: c.id, ...payload, keepSale: true })).unwrap();
         else await dispatch(createCheque(payload)).unwrap();
         c.saved = true;
       }

@@ -135,7 +135,7 @@ export const createCheque = createAsyncThunk(
 
 export const updateCheque = createAsyncThunk(
   'cheque/update',
-  async (payload: ChequeInput & { _id: string }, { rejectWithValue }) => {
+  async (payload: ChequeInput & { _id: string; keepSale?: true }, { rejectWithValue }) => {
     try {
       const { _id, ...body } = payload;
       const { data } = await axiosInstance.patch<Cheque>(`/cheques/${_id}`, body);
@@ -174,9 +174,13 @@ export const setChequeStatus = createAsyncThunk(
 
 export const deleteCheque = createAsyncThunk(
   'cheque/delete',
-  async (id: string, { rejectWithValue }) => {
+  // keepSale: the sale screen saves the sale's payment split itself
+  async (arg: string | { id: string; keepSale: true }, { rejectWithValue }) => {
+    const id = typeof arg === 'string' ? arg : arg.id;
     try {
-      await axiosInstance.delete(`/cheques/${id}`);
+      await axiosInstance.delete(`/cheques/${id}`, {
+        params: typeof arg === 'string' ? undefined : { keepSale: 1 },
+      });
       return id;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error));
