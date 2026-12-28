@@ -666,9 +666,9 @@
     "semantic_hash": ""
   },
   "src/store/chequeSlice/chequeSlice.ts": {
-    "mtime": 1798452739.3996649,
-    "seen": 1798475086.936887,
-    "ast_hash": "939bdd1226520914139bd72bc8438858",
+    "mtime": 1798479665.4088533,
+    "seen": 1798485400.9858382,
+    "ast_hash": "abda6c3088d87184e777216dbb4a2c0e",
     "semantic_hash": ""
   },
   "src/store/saleSlice/saleSlice.ts": {
@@ -918,9 +918,9 @@
     "semantic_hash": ""
   },
   "src/pages/sales/AddEditSalePage.tsx": {
-    "mtime": 1798463325.4016325,
-    "seen": 1798475086.9368541,
-    "ast_hash": "73fd41e54f614e0f202015936f1dc12b",
+    "mtime": 1798479665.4095118,
+    "seen": 1798485400.985811,
+    "ast_hash": "c81cae5fdc0f637f750a786e485a828f",
     "semantic_hash": ""
   },
   "src/pages/sales/RecordSalePaymentModal.tsx": {
@@ -1038,9 +1038,9 @@
     "semantic_hash": ""
   },
   "docs/CLAUDE_DESIGN_PROMPT_FRONTEND.md": {
-    "mtime": 1795361767.0499034,
-    "seen": 1798447734.544746,
-    "ast_hash": "d71bce6678f2d6f8b0be5cb018ab0087",
+    "mtime": 1798475836.263641,
+    "seen": 1798475839.058021,
+    "ast_hash": "038b4d90acf0932c5c984ff9262e44ab",
     "semantic_hash": ""
   },
   "assets/legacy/company-logo-legacy.jpg": {

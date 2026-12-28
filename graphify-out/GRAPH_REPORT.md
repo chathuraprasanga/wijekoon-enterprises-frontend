@@ -1,8 +1,8 @@
-# Graph Report - Frontend (2026-12-28)
+# Graph Report - Frontend (2026-12-29)
 
 ## Corpus Check
 
-- 174 files · ~109,355 words
+- 174 files · ~109,407 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 13 file(s) not represented in the graph (top: (none) 7, .conf 2, .ico 2)
 
@@ -14,7 +14,7 @@
 
 ## Graph Freshness
 
-- Built from commit: `8a986ee5`
+- Built from commit: `ae31f6d9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -81,8 +81,8 @@
 6. `@tabler/icons-react` - 58 edges
 7. `useCan()` - 53 edges
 8. `formatLkr()` - 42 edges
-9. `react-router-dom` - 41 edges
-10. `useAppSelector` - 41 edges
+9. `useAppSelector` - 41 edges
+10. `react-router-dom` - 41 edges
 
 ## Surprising Connections (you probably didn't know these)
 
@@ -90,24 +90,24 @@
   CLAUDE.md → .claude/commands/new-component.md
 - `/new-slice slash command` --semantically_similar_to--> `Presentational form components convention` [INFERRED] [semantically similar]
   .claude/commands/new-slice.md → CLAUDE.md
-- `/new-slice slash command` --references--> `authSlice` [EXTRACTED]
-  .claude/commands/new-slice.md → src/store/authSlice/authSlice.ts
 - `/new-route slash command` --references--> `App()` [EXTRACTED]
   .claude/commands/new-route.md → src/App.tsx
-- `One-auth-loader-on-parent-route pattern` --conceptually_related_to--> `redirectIfAuthenticated()` [EXTRACTED]
-  CLAUDE.md → src/utils/authChecker.ts
+- `/new-slice slash command` --references--> `getErrorMessage()` [EXTRACTED]
+  .claude/commands/new-slice.md → src/utils/getErrorMessage.ts
+- `/new-hook slash command` --references--> `toNotify()` [EXTRACTED]
+  .claude/commands/new-hook.md → src/hooks/toNotify.tsx
 
 ## Import Cycles
 
 - 3-file cycle: `src/interceptors/axiosInterceptor.ts -> src/store/store.ts -> src/store/supplierSlice/supplierSlice.ts -> src/interceptors/axiosInterceptor.ts`
 - 3-file cycle: `src/interceptors/axiosInterceptor.ts -> src/store/store.ts -> src/store/chequeSlice/chequeSlice.ts -> src/interceptors/axiosInterceptor.ts`
-- 3-file cycle: `src/interceptors/axiosInterceptor.ts -> src/store/store.ts -> src/store/saleSlice/saleSlice.ts -> src/interceptors/axiosInterceptor.ts`
+- 3-file cycle: `src/interceptors/axiosInterceptor.ts -> src/store/store.ts -> src/store/bankSlice/bankSlice.ts -> src/interceptors/axiosInterceptor.ts`
 - 3-file cycle: `src/interceptors/axiosInterceptor.ts -> src/store/store.ts -> src/store/orderSlice/orderSlice.ts -> src/interceptors/axiosInterceptor.ts`
 - 3-file cycle: `src/interceptors/axiosInterceptor.ts -> src/store/store.ts -> src/store/customerSlice/customerSlice.ts -> src/interceptors/axiosInterceptor.ts`
-- 3-file cycle: `src/interceptors/axiosInterceptor.ts -> src/store/store.ts -> src/store/productSlice/productSlice.ts -> src/interceptors/axiosInterceptor.ts`
 - 3-file cycle: `src/interceptors/axiosInterceptor.ts -> src/store/store.ts -> src/store/permissionSlice/permissionSlice.ts -> src/interceptors/axiosInterceptor.ts`
+- 3-file cycle: `src/interceptors/axiosInterceptor.ts -> src/store/store.ts -> src/store/productSlice/productSlice.ts -> src/interceptors/axiosInterceptor.ts`
 - 3-file cycle: `src/interceptors/axiosInterceptor.ts -> src/store/store.ts -> src/store/roleSlice/roleSlice.ts -> src/interceptors/axiosInterceptor.ts`
-- 3-file cycle: `src/interceptors/axiosInterceptor.ts -> src/store/store.ts -> src/store/bankSlice/bankSlice.ts -> src/interceptors/axiosInterceptor.ts`
+- 3-file cycle: `src/interceptors/axiosInterceptor.ts -> src/store/store.ts -> src/store/saleSlice/saleSlice.ts -> src/interceptors/axiosInterceptor.ts`
 - 3-file cycle: `src/interceptors/axiosInterceptor.ts -> src/store/store.ts -> src/store/userSlice/userSlice.ts -> src/interceptors/axiosInterceptor.ts`
 
 ## Hyperedges (group relationships)
@@ -352,16 +352,16 @@ Nodes (10): AuthSteps(), Props, STEPS, PasswordUpdated(), ResetPasswordForm(), R
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `@mantine/core` connect `react` to `package.json`, `routes.tsx`, `dependencies`, `DashboardPage.tsx`, `AddEditOrderPage.tsx`, `LocationPicker.tsx`, `BusinessRulesPage.tsx`, `AuditLogsPage.tsx`, `AddEditBankModal.tsx`, `main.tsx`, `AddEditUserModal.tsx`, `getErrorMessage`, `AddEditProductModal.tsx`, `useAppDispatch`, `AppShell.tsx`, `CreateSuperAdminPage.tsx`, `useAppDispatch`, `FormModal`, `suppliers/index.tsx`, `OtpForm.tsx`, `AddEditRolePage.tsx`, `UsersPage.tsx`, `ProfilePage.tsx`, `ResetPasswordForm.tsx`?**
-  _High betweenness centrality (0.124) - this node is a cross-community bridge._
+  _High betweenness centrality (0.120) - this node is a cross-community bridge._
 - **What connects `Type-aware ESLint config recommendation`, `React + TypeScript + Vite template doc`, `AuthLayout (tried and removed)` to the rest of the system?**
   _6 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `package.json` be split into smaller, more focused modules?**
   _Cohesion score 0.06567992599444958 - nodes in this community are weakly interconnected._
 - **Why does `react` connect `react` to `package.json`, `routes.tsx`, `dependencies`, `DashboardPage.tsx`, `AddEditOrderPage.tsx`, `LocationPicker.tsx`, `BusinessRulesPage.tsx`, `AuditLogsPage.tsx`, `AddEditBankModal.tsx`, `main.tsx`, `AddEditUserModal.tsx`, `getErrorMessage`, `AddEditProductModal.tsx`, `useAppDispatch`, `AppShell.tsx`, `CreateSuperAdminPage.tsx`, `toNotify.tsx`, `useAppDispatch`, `FormModal`, `suppliers/index.tsx`, `LoginPage.tsx`, `OtpForm.tsx`, `systemApi.ts`, `AddEditRolePage.tsx`, `UsersPage.tsx`, `hooks.ts`, `ProfilePage.tsx`, `ResetPasswordForm.tsx`?**
-  _High betweenness centrality (0.106) - this node is a cross-community bridge._
+  _High betweenness centrality (0.089) - this node is a cross-community bridge._
 - **Should `dependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._
 - **Why does `getErrorMessage()` connect `useAppDispatch` to `react`, `DashboardPage.tsx`, `AddEditOrderPage.tsx`, `BusinessRulesPage.tsx`, `AuditLogsPage.tsx`, `AddEditUserModal.tsx`, `getErrorMessage`, `AddEditProductModal.tsx`, `AppShell.tsx`, `authSlice.ts`, `CreateSuperAdminPage.tsx`, `useAppDispatch`, `FormModal`, `authChecker.ts`, `suppliers/index.tsx`, `LoginPage.tsx`, `OtpForm.tsx`, `AddEditRolePage.tsx`, `UsersPage.tsx`, `ProfilePage.tsx`, `ResetPasswordForm.tsx`?**
-  _High betweenness centrality (0.065) - this node is a cross-community bridge._
+  _High betweenness centrality (0.060) - this node is a cross-community bridge._
 - **Should `compilerOptions` be split into smaller, more focused modules?**
   _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._

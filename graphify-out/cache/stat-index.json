@@ -721,10 +721,10 @@
     "word_count": 260
   },
   "src/store/chequeSlice/chequeSlice.ts": {
-    "size": 7872,
-    "mtime_ns": 1798452739399664951,
-    "indexed_at_ns": 1798475085136524000,
-    "word_count": 939
+    "size": 8129,
+    "mtime_ns": 1798479665408853188,
+    "indexed_at_ns": 1798485400048815000,
+    "word_count": 984
   },
   "src/store/saleSlice/saleSlice.ts": {
     "size": 5126,
@@ -751,12 +751,12 @@
     "word_count": 167
   },
   "docs/CLAUDE_DESIGN_PROMPT_FRONTEND.md": {
-    "size": 26430,
-    "mtime_ns": 1795361767049903332,
-    "indexed_at_ns": 1798447732623912000,
+    "size": 26458,
+    "mtime_ns": 1798475836263641031,
+    "indexed_at_ns": 1798485400021535000,
     "word_count": 3909,
     "hashes": {
-      "docs/CLAUDE_DESIGN_PROMPT_FRONTEND.md": "dd513136765380845ce8d47489105460b74c49a1fb86416c6dc8cccb40683b29"
+      "docs/CLAUDE_DESIGN_PROMPT_FRONTEND.md": "b4594470b4063f8ea800023dcd8941a1d232b5d160eefe5fb365c2414e8715de"
     }
   },
   "public/favicon.svg": {
@@ -1015,10 +1015,10 @@
     "word_count": 23
   },
   "src/pages/sales/AddEditSalePage.tsx": {
-    "size": 42309,
-    "mtime_ns": 1798463325401632464,
-    "indexed_at_ns": 1798475085129478000,
-    "word_count": 3719
+    "size": 42349,
+    "mtime_ns": 1798479665409511688,
+    "indexed_at_ns": 1798485400043288000,
+    "word_count": 3726
   },
   "src/pages/sales/RecordSalePaymentModal.tsx": {
     "size": 4943,
