@@ -25,6 +25,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
 
   return {
+    server: { host: true },
     plugins: [react(), printClientBanner(mode, env.BASE_URL)],
     resolve: {
       alias: {
